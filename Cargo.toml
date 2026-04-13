@@ -3,7 +3,7 @@ name = "agent-xlsx"
 license = "MIT"
 authors = ["Chris Arderne <chris@rdrn.me"]
 description = "LP matrix generator for GMPL"
-version = "0.1.0"
+version = "0.0.999"
 edition = "2024"
 repository = "https://github.com/carderne/agent-xlsx"
 
