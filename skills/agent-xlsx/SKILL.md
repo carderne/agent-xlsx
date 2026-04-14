@@ -36,6 +36,48 @@ curl -fsSL https://raw.githubusercontent.com/carderne/agent-xlsx/main/install.sh
 
 Supported platforms: Apple Silicon macOS, x86_64 Linux, x86_64 Windows.
 
+## General Excel principles
+
+### Use formulas, not hardcoded values
+Always write Excel formulas instead of computing values yourself and
+writing the result. The spreadsheet should recalculate when source data
+changes.
+
+```bash
+# WRONG: computing in your head / in code and writing a literal
+agent-xlsx edit book.xlsx B10 5000
+
+# RIGHT: let Excel do the calculation
+agent-xlsx edit book.xlsx B10 '"=SUM(B2:B9)"'
+```
+
+This applies to all calculations — totals, percentages, ratios, growth
+rates, averages, etc. Place assumptions (growth rates, margins, multiples)
+in their own cells and reference them in formulas.
+
+### Zero formula errors
+Deliver files with zero Excel errors (`#REF!`, `#DIV/0!`, `#VALUE!`,
+`#N/A`, `#NAME?`). After writing formulas, read them back to verify
+references are correct. Common pitfalls: division by zero, invalid cell
+references, wrong cross-sheet reference syntax (`Sheet1!A1`).
+
+### Preserve existing templates
+When modifying an existing file, study and match its existing format,
+style, and conventions. Existing template conventions always override
+default guidelines.
+
+### Financial model conventions
+Unless the user or existing template says otherwise:
+
+- **Color coding**: blue text = hardcoded inputs, black = formulas,
+  green = cross-sheet links, red = external links, yellow bg = key
+  assumptions.
+- **Number formats**: currency `#,##0`, negatives in parentheses `(123)`,
+  percentages `0.0%`, multiples `0.0x`, zeros as `"-"`, years as plain
+  text (not `2,024`). Always state units in headers (`Revenue ($mm)`).
+- **Documentation**: comment or annotate hardcoded values with their
+  source (e.g. "Source: Company 10-K, FY2024, Page 45").
+
 ## Command reference
 
 ```
