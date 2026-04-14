@@ -1,0 +1,1 @@
+In book.xlsx, style the header row (row 1) with bold white text on a navy background (#1F3864), centered. Save in place.

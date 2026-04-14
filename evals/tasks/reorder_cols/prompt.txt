@@ -1,0 +1,1 @@
+In book.xlsx, the columns are currently [Name, Age, City, Email]. Reorder them to [Email, Name, City, Age] — both the header and all data rows must move together. The sheet should end up with exactly 4 columns (A-D) in the new order. Save in place.

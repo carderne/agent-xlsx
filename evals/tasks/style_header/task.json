@@ -1,0 +1,9 @@
+{
+  "input": "book.xlsx",
+  "golden": "golden.xlsx",
+  "check_styles": [
+    "bold",
+    "color",
+    "bg"
+  ]
+}

@@ -1,0 +1,4 @@
+{
+  "input": "book.xlsx",
+  "golden": "golden.xlsx"
+}

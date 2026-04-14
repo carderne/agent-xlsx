@@ -1,0 +1,1 @@
+In book.xlsx, add a row at row 13 with "Total" in A13 and a SUMPRODUCT formula in C13 that multiplies Qty (B2:B11) by Price (C2:C11) and sums. Save in place.

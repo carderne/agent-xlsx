@@ -1,0 +1,7 @@
+{
+  "input": "book.xlsx",
+  "golden": "golden.xlsx",
+  "check_styles": [
+    "number_format"
+  ]
+}
